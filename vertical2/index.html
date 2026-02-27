@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vertical Prototype 2 – Trending</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/vertical2.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+  <header class="vp2-header">
+  <a href="../index.html" class="nearme-logo">
+      <span class="nearme-logo-icon">◎</span>
+      <span class="nearme-logo-text">NearMe</span>
+  </a>
+  <h1>Trending Prototype</h1>
+    <p>
+      This vertical prototype demonstrates the task:
+      <strong>“Discover trending local businesses and decide which ones to visit.”</strong>
+    </p>
+    <a href="../index.html" class="vp2-link">← Back to horizontal prototype</a>
+  </header>
+
+  <main class="vp2-main">
+
+    <!-- FILTERS -->
+    <section class="vp2-filters">
+      <label class="vp2-filter-label">
+        Category:
+        <select id="vp2-category">
+          <option value="All">All</option>
+          <option value="Food">Food &amp; Drinks</option>
+          <option value="Art">Art &amp; Culture</option>
+          <option value="Attractions">Attractions</option>
+          <option value="Transport">Transport</option>
+        </select>
+      </label>
+
+      <label class="vp2-filter-label">
+        Sort by:
+        <select id="vp2-sort">
+          <option value="popularity">Popularity</option>
+          <option value="rating">Rating</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+
+      <button id="vp2-reset-btn" type="button">Reset</button>
+    </section>
+
+    <p id="vp2-results-count" class="vp2-results-count">0 places shown</p>
+
+    <!-- FEED -->
+    <section class="vp2-feed" id="vp2-feed"></section>
+
+  </main>
+
+  <!-- DETAILS MODAL (Wizard-of-Oz style) -->
+  <div id="vp2-modal" class="vp2-modal hidden">
+    <div class="vp2-modal-box">
+      <button class="vp2-modal-close">×</button>
+      <h2 id="vp2-modal-name"></h2>
+      <p id="vp2-modal-category"></p>
+      <p id="vp2-modal-rating"></p>
+      <p id="vp2-modal-description"></p>
+      <p id="vp2-modal-price"></p>
+    </div>
+  </div>
+
+  <script src="js/vertical2.js"></script>
+</body>
+</html>

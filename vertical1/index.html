@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vertical Prototype 1 – Search</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/vertical1.css" />
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="v1-header">
+    <a href="../index.html" class="nearme-logo">
+      <span class="nearme-logo-icon">◎</span>
+      <span class="nearme-logo-text">NearMe</span>
+    </a>
+  <h1>Search Prototype</h1>
+    <p>
+      This vertical prototype demonstrates the task:
+      <strong>“Search and choose a local business to visit.”</strong>
+    </p>
+    <a href="../index.html" class="v1-link">← Back to horizontal prototype</a>
+  </header>
+
+  <main class="v1-main">
+    <!-- FILTERS + SEARCH -->
+    <section class="v1-filters-row">
+      <div class="v1-filters">
+        <label>
+          Category
+          <select id="v1-filter-category">
+            <option value="All">All</option>
+            <option value="Food">Food &amp; Drinks</option>
+            <option value="Art">Art &amp; Culture</option>
+            <option value="Attractions">Attractions</option>
+            <option value="Transport">Transport</option>
+          </select>
+        </label>
+
+        <label>
+          Min rating
+          <select id="v1-filter-rating">
+            <option value="0">Any</option>
+            <option value="4">4.0+</option>
+            <option value="4.5">4.5+</option>
+          </select>
+        </label>
+
+        <label>
+          Price
+          <select id="v1-filter-price">
+            <option value="Any">Any</option>
+            <option value="$">$ – Budget</option>
+            <option value="$$">$$ – Moderate</option>
+            <option value="$$$">$$$ – Premium</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="v1-search-box">
+        <input
+          type="text"
+          id="v1-search-input"
+          placeholder="Search 'coffee', 'burger', 'gallery'..."
+        />
+        <button id="v1-search-btn">Search</button>
+        <button id="v1-reset-btn" type="button">Reset</button>
+      </div>
+    </section>
+
+    <p class="v1-results-summary">
+      <span id="v1-results-count"></span>
+    </p>
+
+    <!-- TWO-COLUMN LAYOUT: LIST + MAP -->
+    <section class="v1-layout">
+      <!-- LEFT: RESULTS + ITINERARY -->
+      <div class="v1-left">
+        <section id="v1-results-list" class="v1-results-list">
+          <!-- cards injected via JS -->
+        </section>
+
+        <section class="v1-itinerary">
+          <h2>Sample itinerary</h2>
+          <p class="v1-itinerary-note">
+            This is a fake itinerary to support usability testing (no real bookings).
+          </p>
+          <ul id="v1-itinerary-list"></ul>
+        </section>
+      </div>
+
+      <!-- RIGHT: LEAFLET MAP -->
+      <div class="v1-right">
+        <div id="v1-map" class="v1-map"></div>
+        <p id="v1-map-status" class="v1-map-status"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAILS MODAL -->
+  <div id="v1-modal" class="v1-modal hidden">
+    <div class="v1-modal-box">
+      <button class="v1-modal-close" aria-label="Close details">×</button>
+      <h2 id="v1-modal-name"></h2>
+      <p id="v1-modal-category"></p>
+      <p id="v1-modal-rating"></p>
+      <p id="v1-modal-price"></p>
+      <p id="v1-modal-description"></p>
+
+      <div class="v1-modal-actions">
+        <button id="v1-modal-show-map" class="v1-modal-btn primary">
+          Show on map
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vertical1.js"></script>
+</body>
+</html>
