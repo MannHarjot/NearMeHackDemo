@@ -14,6 +14,8 @@ const businesses = [
     rating: 4.8,
     price: "$$",
     tags: ["coffee", "local", "independent"],
+    area: "Westdale",
+    distance: "8 min",
     isNew: false,
     isTrending: true,
     isRecommended: true,
@@ -27,6 +29,8 @@ const businesses = [
     rating: 4.6,
     price: "$$",
     tags: ["burger", "local", "fries"],
+    area: "James St N",
+    distance: "12 min",
     isNew: true,
     isTrending: true,
     isRecommended: true,
@@ -40,6 +44,8 @@ const businesses = [
     rating: 4.7,
     price: "$$",
     tags: ["gallery", "art", "events"],
+    area: "Downtown",
+    distance: "10 min",
     isNew: false,
     isTrending: true,
     isRecommended: true,
@@ -53,6 +59,8 @@ const businesses = [
     rating: 4.3,
     price: "$$",
     tags: ["market", "vintage", "weekend"],
+    area: "Corktown",
+    distance: "15 min",
     isNew: true,
     isTrending: false,
     isRecommended: false,
@@ -66,6 +74,8 @@ const businesses = [
     rating: 4.2,
     price: "$",
     tags: ["bike", "waterfront", "outdoors"],
+    area: "Bayfront",
+    distance: "18 min",
     isNew: false,
     isTrending: false,
     isRecommended: true,
@@ -119,13 +129,30 @@ function createCard(biz) {
   if (biz.isTrending) tags.push("Trending");
   if (biz.isNew) tags.push("New");
 
+  const categoryCoverClass = `cover-${biz.category.toLowerCase()}`;
+  const categoryIconMap = {
+    Food: "☕",
+    Art: "🎨",
+    Attractions: "🧭",
+    Transport: "🚲",
+  };
+  const icon = categoryIconMap[biz.category] || "📍";
+
   return $(`
     <article class="card" data-id="${biz.id}" role="button" tabindex="0" aria-label="Open details for ${biz.name}">
+      <div class="card-cover ${categoryCoverClass}">
+        <span class="cover-label">${biz.category}</span>
+        <span class="cover-icon">${icon}</span>
+      </div>
       <div class="card-title">${biz.name}</div>
-      <div class="card-category">${biz.category}</div>
+      <div class="card-category">${biz.area}</div>
       <div class="card-meta">
         <span class="badge-rating">★ ${biz.rating.toFixed(1)}</span>
         <span class="badge-price">${biz.price}</span>
+      </div>
+      <div class="card-secondary">
+        <span>${biz.distance} away</span>
+        <span>Independent</span>
       </div>
       <div class="card-tag-row">${tags
         .map((tag) => `<span class="card-tag">${tag}</span>`)

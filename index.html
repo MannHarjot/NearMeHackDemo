@@ -40,8 +40,9 @@
 
       <div class="hero-card">
         <div class="hero-text">
+          <p class="hero-kicker">Local-first city discovery</p>
           <h1>Discover local spots worth walking to.</h1>
-          <p>Skip the chains and explore independent cafes, restaurants, art spaces, and hidden gems.</p>
+          <p>Skip the chains and explore independent cafes, restaurants, art spaces, and hidden gems around Hamilton.</p>
           <div class="hero-search">
             <input
               type="text"
@@ -49,6 +50,20 @@
               placeholder="Search for coffee, burgers, galleries..."
             />
             <button id="hero-search-btn">Search</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>35+</strong>
+              <span>Local picks</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.5★</strong>
+              <span>Avg. rating</span>
+            </div>
+            <div class="hero-stat">
+              <strong>15 min</strong>
+              <span>From campus</span>
+            </div>
           </div>
           <div class="hero-filters">
             <button class="pill-filter" data-category="Food">Food &amp; Drinks</button>
@@ -58,9 +73,10 @@
           </div>
         </div>
         <div class="hero-visual">
+          <div class="hero-visual-title">Tonight's local lineup</div>
           <div class="hero-card-stack">
             <div class="mini-card">Paisley Coffee</div>
-            <div class="mini-card">Pink’s Burgers</div>
+            <div class="mini-card">Pink's Burgers</div>
             <div class="mini-card">Hamilton Art Loft</div>
           </div>
           <p class="hero-note">
@@ -69,13 +85,20 @@
         </div>
       </div>
 
+      <section class="spotlight-strip" aria-label="Student spotlights">
+        <div class="spotlight-pill">Student picks under $15</div>
+        <div class="spotlight-pill">Cozy study cafes</div>
+        <div class="spotlight-pill">Late-evening hangouts</div>
+        <div class="spotlight-pill">Weekend vintage finds</div>
+      </section>
+
       <section class="grid-section">
         <div class="grid-column">
-          <h2>Places you might love</h2>
+          <h2>Campus favorites</h2>
           <div id="recommended-list" class="card-grid"></div>
         </div>
         <div class="grid-column">
-          <h2>Trending right now</h2>
+          <h2>Trending this week</h2>
           <div id="trending-list" class="card-grid"></div>
         </div>
       </section>
