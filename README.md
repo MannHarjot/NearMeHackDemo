@@ -1,87 +1,104 @@
-# NearMe -- High-Fidelity Prototype
+# NearMe - High-Fidelity Frontend Prototype
 
-**Course:** 4HC3 -- Human Computer Interaction\
+**Course:** 4HC3 - Human Computer Interaction  
 **Group:** 20
 
-NearMe is a high-fidelity, client-side web prototype designed to help
-users discover local businesses such as cafés, restaurants, galleries,
-and attractions. This prototype extends our Milestone 1 & 2 work and
-includes both horizontal and vertical prototypes.
+NearMe is a high-fidelity, frontend-only web prototype for discovering independent local spots (cafes, restaurants, art spaces, attractions, and hidden gems).  
+It includes one horizontal prototype and two vertical prototypes designed for demo and usability testing.
 
-------------------------------------------------------------------------
+---
 
-## How to Run
+## How To Run
 
-This project uses **only HTML, CSS, and JS** (no backend).
+This project uses only **HTML, CSS, and JavaScript** (no backend setup required).
 
-### Option 1 --- Open directly
+### Option 1 - Open directly
+1. Download or clone the repository.
+2. Open `index.html` in your browser.
 
-1.  Download the repository
-2.  Double-click `index.html`
-3.  Runs in Chrome with no setup
+### Option 2 - VS Code Live Server
+1. Install the **Live Server** extension.
+2. Right-click `index.html` and choose **Open with Live Server**.
 
-### Option 2 --- Using VS Code
+---
 
--   Install **Live Server**
--   Right-click `index.html` → *Open with Live Server*
+## Project Structure
 
-------------------------------------------------------------------------
+```
+index.html              # Horizontal prototype (main demo flow)
+css/style.css
+js/main.js
 
-## Prototype Structure
+vertical1/              # Vertical Prototype 1: Search + map + itinerary
+  index.html
+  css/vertical1.css
+  js/vertical1.js
 
-    index.html          # Horizontal prototype
-    css/style.css
-    js/main.js
+vertical2/              # Vertical Prototype 2: Trending feed + likes/saves
+  index.html
+  css/vertical2.css
+  js/vertical2.js
+```
 
-    vertical1/          # Search vertical prototype
-        index.html
-        vertical1.css
-        vertical1.js
+---
 
-    vertical2/          # Trending vertical prototype
-        index.html
-        vertical2.css
-        vertical2.js
+## Current Features
 
-------------------------------------------------------------------------
+### Horizontal Prototype (`index.html`)
+- Polished hero section with quick search, filter pills, and spotlight tags.
+- Interactive **Leaflet** home map with sample local business markers.
+- Search flow with:
+  - keyword search
+  - category / rating / price filters
+  - list/map toggle
+  - result count and empty-state handling
+- Card-based browsing with details modal.
+- Save-to-past-visits flow with duplicate prevention.
+- Keyboard-friendly interactions (`Enter`, `Space`, `Esc`).
+- Browser persistence for past visits using `localStorage`.
 
-## Features
+### Vertical Prototype 1 (`vertical1`)
+- Search-focused workflow with advanced filters.
+- Interactive Leaflet map + map status messaging.
+- Clickable result cards with details modal.
+- Add/remove itinerary interactions with browser persistence.
+- Reset filters action and empty-state handling.
 
-### Horizontal Prototype
+### Vertical Prototype 2 (`vertical2`)
+- Trending feed with category filter + sorting.
+- Like/Save interactions with live counter updates.
+- Details modal (Wizard-of-Oz simulation style).
+- Browser persistence for likes/saves.
+- Reset controls, result count, and empty-state handling.
 
--   Home page with hero search, pill filters, and recommended
-    mini-cards
--   Real **Leaflet map** showing sample business markers
--   Full search page with filters + **list/map toggle**
--   Trending and Past Visits sections
--   Details modal with "Save to Past Visits"
+---
 
-### Vertical Prototypes
+## Tech Stack
 
-**Vertical 1 -- Search:** advanced filtering, interactive map, full
-details modal
-**Vertical 2 -- Trending:** sorting, improved layout, high-fidelity
-interactions
+- HTML5
+- CSS3
+- JavaScript (ES6)
+- jQuery
+- Leaflet.js + OpenStreetMap tiles
 
-------------------------------------------------------------------------
+---
 
-## Technologies
+## Notes For Demo
 
--   **HTML5, CSS3, JavaScript**
--   **jQuery**
--   **Leaflet.js + OpenStreetMap tiles**
--   Hardcoded dataset (no backend), as required by the assignment
+- Data is intentionally hardcoded for prototype realism and repeatable testing.
+- User actions like saved visits, itinerary items, likes, and saves are stored in browser `localStorage`.
+- If you need a clean demo state, clear browser storage for the page.
 
-------------------------------------------------------------------------
+---
 
 ## Known Limitations
 
--   No real backend / database
--   Coordinates approximate
--   Map does not auto-zoom on card selection
--   Best viewed on desktop
+- No backend, authentication, or real database.
+- Business dataset is small and static.
+- Coordinates are sample values, not production-accurate geodata.
+- Best experience is on modern desktop browsers (mobile supported, but less dense).
 
-------------------------------------------------------------------------
+---
 
 ## Contributors
 
